@@ -62,19 +62,25 @@ export async function getArticle(id) {
 }
 
 export async function listIndex() {
-  const index = await store().get(INDEX, { type: "json" });
-  return index || seedArticles();
+  await (seeding ||= importSeed().catch((e) => { seeding = null; throw e; }));
+  return (await store().get(INDEX, { type: "json" })) || [];
 }
 
-// A fresh project has no index yet: load the starting articles (made by builder/make_seed.py).
-// Runs once; afterwards the index always exists, even when every article has been deleted.
-// Fixed ids make a second, simultaneous run harmless.
-async function seedArticles() {
+// Loads the articles in seed-articles.json (made by builder/make_seed.py) that this project has not
+// imported yet. Checked once per function instance. Imported ids are remembered in "_seeded", so an
+// article deleted from the dashboard never comes back. Fixed ids make simultaneous runs harmless.
+let seeding = null;
+async function importSeed() {
   const s = store();
-  for (const a of SEED) {
+  const done = new Set((await s.get("_seeded", { type: "json" })) || []);
+  const todo = SEED.filter((a) => !done.has(a.id));
+  if (!todo.length) return;
+  for (const a of todo) {
     if (!(await s.get(`a/${a.id}`))) await s.setJSON(`a/${a.id}`, a);
+    done.add(a.id);
   }
-  return rebuildIndex();
+  await s.setJSON("_seeded", [...done]);
+  await rebuildIndex();
 }
 
 // Rebuilds the summary index from every article (self-healing; writes are rare).

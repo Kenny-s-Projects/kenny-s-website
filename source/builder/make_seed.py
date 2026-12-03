@@ -32,6 +32,25 @@ for a in items:
         "updatedBy": OWNER[0], "publishedAt": stamp,
     })
 
+# Articles published after the static copy was made: builder/new_articles/<slug>.json, photos in new_articles/media/
+NEW = os.path.join(ROOT, "source", "builder", "new_articles")
+for name in sorted(os.listdir(NEW)) if os.path.isdir(NEW) else []:
+    if not name.endswith(".json"):
+        continue
+    a = json.load(open(os.path.join(NEW, name), encoding="utf-8"))
+    stamp = a["date"] + "T09:00:00.000Z"
+    seed.append({
+        "id": str(uuid.uuid5(NS, a["slug"])), "slug": a["slug"], "title": a["title"], "status": "published",
+        "date": a["date"], "category": a["category"], "excerpt": a["excerpt"], "body": a["body"], "cover": a["cover"],
+        "author": OWNER[0], "authorName": OWNER[1], "createdAt": stamp, "updatedAt": stamp,
+        "updatedBy": OWNER[0], "publishedAt": stamp,
+    })
+    for url in [a["cover"]["url"], *re.findall(r"/media/[A-Za-z0-9/_.-]+", a["body"])]:
+        src = os.path.join(NEW, url.lstrip("/"))
+        dst = os.path.join(NETLIFY, "public", url.lstrip("/"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+
 out = os.path.join(NETLIFY, "netlify", "functions", "_lib", "seed-articles.json")
 with open(out, "w", encoding="utf-8") as f:
     json.dump(seed, f, ensure_ascii=False, indent=1)
