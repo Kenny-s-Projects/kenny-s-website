@@ -47,4 +47,6 @@ export default safe(async (req) => {
   });
 });
 
-export const config = { path: ["/api/admin/upload", "/media/*"] };
+// preferStatic: photos shipped in public/media (the imported articles) are served as files;
+// photos uploaded from the dashboard live in Blobs and come through this function.
+export const config = { path: ["/api/admin/upload", "/media/*"], preferStatic: true };

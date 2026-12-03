@@ -2,6 +2,7 @@
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import sanitizeHtml from "sanitize-html";
+import SEED from "./seed-articles.json";
 
 export const CATEGORIES = ["Events", "Store openings", "Brands", "News"];
 const store = () => getStore({ name: "kp-articles", consistency: "strong" });
@@ -61,7 +62,19 @@ export async function getArticle(id) {
 }
 
 export async function listIndex() {
-  return (await store().get(INDEX, { type: "json" })) || [];
+  const index = await store().get(INDEX, { type: "json" });
+  return index || seedArticles();
+}
+
+// A fresh project has no index yet: load the starting articles (made by builder/make_seed.py).
+// Runs once; afterwards the index always exists, even when every article has been deleted.
+// Fixed ids make a second, simultaneous run harmless.
+async function seedArticles() {
+  const s = store();
+  for (const a of SEED) {
+    if (!(await s.get(`a/${a.id}`))) await s.setJSON(`a/${a.id}`, a);
+  }
+  return rebuildIndex();
 }
 
 // Rebuilds the summary index from every article (self-healing; writes are rare).
