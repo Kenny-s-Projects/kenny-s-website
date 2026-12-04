@@ -101,6 +101,10 @@ DISTRIBUTION = ["Cartier", "Bvlgari", "Hublot", "Chopard", "Dolce &amp; Gabbana"
   "Ulysse Nardin", "Montblanc", "Pal Zileri", "Lancel", "Emporio Armani", "Longchamp", "Raymond Weil",
   "Boggi Milano", "Fred", "Roger Dubuis", "Versace", "Ken Carlo", "Moschino", "Just Cavalli"]
 
+# The order above matches the rows of logos-kennys.png, so a house that leaves is hidden here, not deleted there.
+# Longchamp: removed December 2026.
+DISTRIBUTION_HIDDEN = {"Longchamp"}
+
 FRAGRANCE = ["Lalique", "Rochas", "Lanvin", "Nina Ricci", "Paco Rabanne", "Puig", "Nicolai", "Morph",
   "Paris Hilton", "Rihanna", "Euroitalia", "R. Cavalli", "Mugler", "Guerlain", "Tom Ford Signature",
   "Tom Ford Private Blend", "Versatile", "Atelier des Ors", "Valentino", "Ferragamo", "VCA",

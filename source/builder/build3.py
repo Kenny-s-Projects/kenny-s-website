@@ -2,7 +2,7 @@
 Run: python3 -I build2.py <scratchpad dir> <site dir>"""
 import sys, re, json, html
 sys.path.insert(0, sys.argv[1])
-from franchise_data import FRANCHISES, DISTRIBUTION, FRAGRANCE
+from franchise_data import FRANCHISES, DISTRIBUTION, DISTRIBUTION_HIDDEN, FRAGRANCE
 
 SP, SITE, TPL_OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 base = open(f"{SP}/index.base.html", encoding="utf-8").read()
@@ -514,7 +514,7 @@ def sechead(kicker, title, hid, right=""):
 # ================================================================== Distribution brands
 SPRITE_ROWS = 21  # logos-kennys.png: the original 20 houses + Piaget (row 20)
 def lgk_pos(i): return f"{i * 100 / (SPRITE_ROWS - 1):.4f}%"
-DIST = [(n, i) for i, n in enumerate(DISTRIBUTION)]
+DIST = [(n, i) for i, n in enumerate(DISTRIBUTION) if n not in DISTRIBUTION_HIDDEN]
 DIST.insert(4, ("Piaget", 20))
 def dtile(n, i): return f'      <li class="tile"><span class="lg lgk" style="background-position: 0 {lgk_pos(i)}" aria-hidden="true"></span><span class="nm cap">{n}</span></li>'
 dist_tiles = "\n".join(dtile(n, i) for n, i in DIST)
