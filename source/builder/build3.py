@@ -565,7 +565,7 @@ fr_script = """<script>(function(){
   var DATA=""" + json.dumps(data, ensure_ascii=False) + """;
   var dlg=document.getElementById('fcard'), path=location.pathname+location.search;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function maps(n,l){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+', '+l.addr)+'&query_place_id='+l.pid}
+  function maps(n,l){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+', '+l.addr)+(l.pid?'&query_place_id='+l.pid:'')}
   function open(slug){
     var b=DATA[slug]; if(!b) return;
     var lg=document.getElementById('fc-lg'); lg.className='lg '+b.cls; lg.style.backgroundPosition='0 '+b.pos;
@@ -579,7 +579,7 @@ fr_script = """<script>(function(){
       return '<div class="fc-loc"><h3>'+esc(title)+'</h3><dl class="fc-dl">'
         +'<dt>Address</dt><dd>'+esc(l.addr)+'</dd>'
         +(l.tel?'<dt>Phone</dt><dd><a href="tel:'+l.tel.replace(/\\s/g,'')+'">'+esc(l.tel)+'</a></dd>':'')
-        +'<dt>Opening hours</dt><dd>'+h+'</dd></dl>'
+        +(l.hours.length?'<dt>Opening hours</dt><dd>'+h+'</dd>':'')+'</dl>'
         +'<a class="lnk" href="'+maps(b.name,l)+'" target="_blank" rel="noopener">Directions <svg height="10" viewBox="0 0 46 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h45M40 1l5 4-5 4"></path></svg></a></div>';
     }).join('');
     if(!dlg.open) dlg.showModal();
@@ -593,7 +593,7 @@ fr_script = """<script>(function(){
   var h=location.hash.slice(1); if(h && DATA[h]) open(h);
 })();</script>"""
 page("franchise-retail.html", "Franchise retail | Kenny's International",
-     "Puma, Lacoste, Calvin Klein, Tommy Hilfiger, Boggi Milano and more: the brand stores run by Kenny's Group in Kinshasa and Pointe-Noire, with addresses and opening hours.",
+     "Puma, Lacoste, Calvin Klein, Tommy Hilfiger, Boggi Milano and more: the brand stores run by Kenny's Group, with addresses and opening hours.",
      phead("Franchise retail", "Franchise retail", "Our own stores",
            "International brands with their own stores, run by Kenny's Group. Select a brand to see its address, phone number and opening hours.") + f"""
 
