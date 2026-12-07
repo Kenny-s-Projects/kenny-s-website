@@ -593,7 +593,7 @@ fr_script = """<script>(function(){
   var h=location.hash.slice(1); if(h && DATA[h]) open(h);
 })();</script>"""
 page("franchise-retail.html", "Franchise retail | Kenny's International",
-     "Puma, Lacoste, Calvin Klein, Tommy Hilfiger, Boggi Milano and more: the brand stores run by Kenny's Group in Kinshasa, with addresses and opening hours.",
+     "Puma, Lacoste, Calvin Klein, Tommy Hilfiger, Boggi Milano and more: the brand stores run by Kenny's Group in Kinshasa and Pointe-Noire, with addresses and opening hours.",
      phead("Franchise retail", "Franchise retail", "Our own stores",
            "International brands with their own stores, run by Kenny's Group. Select a brand to see its address, phone number and opening hours.") + f"""
 
@@ -760,8 +760,8 @@ page("about-us.html", "About us | Kenny's International",
      about_body, "about", about_js)
 
 # ================================================================== K-Galerie
-kg_stores = ["Boggi Milano", "Dolce &amp; Gabbana", "Emporio Armani", "Pal Zileri", "Paul &amp; Shark", "Adidas",
-             "Mango", "Okaïdi", "Kiko Milano", "Kyra", "Samsonite", "Tumi"]
+kg_stores = ["Boggi Milano", "Dolce &amp; Gabbana", "Emporio Armani", "Pal Zileri", "Paul &amp; Shark", "Lacoste",
+             "Tommy Hilfiger", "Adidas", "Mango", "Okaïdi", "Kiko Milano", "Kyra", "Samsonite", "Tumi"]
 kg_body = phead("K-Galerie", "Pointe-Noire, Congo", "K-Galerie",
     "Pointe-Noire's new landmark, dedicated entirely to Kenny's Group stores, with a rooftop, a lounge bar and padel courts.") + f"""
 

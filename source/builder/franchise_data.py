@@ -1,6 +1,12 @@
 # Franchise store details, taken from each store's Google Business Profile (looked up 8 Oct 2026).
 # Hours are compacted from the profile's weekly hours. Verify with the store teams before launch.
 
+# K-Galerie, Pointe-Noire (opened June 2026): the shared hours of the centre; store phone numbers to come.
+K_GALERIE = dict(label="K-Galerie, Pointe-Noire", addr="K-Galerie, Pointe-Noire, Congo", tel=None,
+                 hours=[("Mon – Sat", "09:00 – 21:00"), ("Sunday", "09:00 – 15:00")],
+                 pid="ChIJ6WR8jpSlYBoRVgQvkF967S8")
+IN_K_GALERIE = ["boggi-milano", "lacoste", "adidas", "kiko-milano", "kyra", "tommy-hilfiger", "okaidi", "samsonite"]
+
 FRANCHISES = [
   dict(slug="boggi-milano", name="Boggi Milano", sprite=("lgk", "68.4211%"), cat="Menswear", new=True,
        blurb="Italian menswear, from tailored suits to smart casual pieces.",
@@ -102,10 +108,16 @@ DISTRIBUTION = ["Cartier", "Bvlgari", "Hublot", "Chopard", "Dolce &amp; Gabbana"
   "Boggi Milano", "Fred", "Roger Dubuis", "Versace", "Ken Carlo", "Moschino", "Just Cavalli"]
 
 # The order above matches the rows of logos-kennys.png, so a house that leaves is hidden here, not deleted there.
-# Longchamp: removed December 2026.
-DISTRIBUTION_HIDDEN = {"Longchamp"}
+# Longchamp and Just Cavalli: removed December 2026.
+DISTRIBUTION_HIDDEN = {"Longchamp", "Just Cavalli"}
 
 FRAGRANCE = ["Lalique", "Rochas", "Lanvin", "Nina Ricci", "Paco Rabanne", "Puig", "Nicolai", "Morph",
   "Paris Hilton", "Rihanna", "Euroitalia", "R. Cavalli", "Mugler", "Guerlain", "Tom Ford Signature",
   "Tom Ford Private Blend", "Versatile", "Atelier des Ors", "Valentino", "Ferragamo", "VCA",
   "Sophie la Girafe", "Clarins", "Clinique"]
+
+for _f in FRANCHISES:
+    if _f["slug"] in IN_K_GALERIE:
+        if len(_f["locs"]) == 1 and not _f["locs"][0].get("label"):
+            _f["locs"][0] = dict(_f["locs"][0], label="Kinshasa")
+        _f["locs"].append(K_GALERIE)
