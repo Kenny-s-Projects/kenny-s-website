@@ -983,7 +983,7 @@ idx = re.sub(r'<span class="hidesm" style="display: flex; gap: 6px">.*?</span>\n
 # hero slide buttons
 for old, new in [('<a class="more" href="#houses" style="margin-top: 26px">Explore the houses</a>', '<a class="more" href="distribution-brands.html" style="margin-top: 26px">Explore the houses</a>'),
                  ('<a class="more" href="#kgalerie" style="margin-top: 26px">Discover K-Galerie</a>', '<a class="more" href="k-galerie.html" style="margin-top: 26px">Discover K-Galerie</a>'),
-                 ('<a class="more" href="#franchise" style="margin-top: 26px">See our own stores</a>', '<a class="more" href="franchise-retail.html#boggi-milano" style="margin-top: 26px">See the Boggi Milano store</a>'),
+                 ('<a class="more" href="#franchise" style="margin-top: 26px">See our own stores</a>', '<a class="more" href="franchise-retail.html" style="margin-top: 26px">Find the perfect gift</a>'),
                  ('<a class="more" href="#houses" style="margin-top: 26px">Discover the selection</a>', '<a class="more" href="distribution-brands.html" style="margin-top: 26px">Discover the selection</a>')]:
     assert idx.count(old) == 1, old
     idx = idx.replace(old, new)

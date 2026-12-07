@@ -677,6 +677,6 @@ section[id]{scroll-margin-top:var(--hh)}
   window.addEventListener('scroll',function(){ if(!tk) tk=requestAnimationFrame(hs); },{passive:true}); hs();
   [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function(b){ b.addEventListener('click',function(){ var u=b.getAttribute('data-copy'), s=b.parentNode.querySelector('.copied'); (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ if(s){ s.textContent='Link copied'; setTimeout(function(){ s.textContent=''; },2000);} }).catch(function(){ prompt('Copy this link:',u); }); }); });
 })();</script>
-<script src="/assets/i18n.js?v=ba9fea0938"></script>
+<script src="/assets/i18n.js?v=d696075f4a"></script>
 </body>
 </html>
