@@ -47,8 +47,8 @@ for a, b in [(".ph{position:absolute;inset:0;opacity:0;transition:opacity 1.2s e
              (".ph img{width:100%;height:100%;object-fit:cover}", ".hero .ph img{width:100%;height:100%;object-fit:cover}")]:
     assert base.count(a) == 1, a
     base = base.replace(a, b)
-base = base.replace(".lgk{background-image:url(assets/logos-kennys.png);background-size:100% 2000%}", ".lgk{background-image:url(assets/logos-kennys.png);background-size:100% 2100%}")
-assert "2100%" in base
+base = base.replace(".lgk{background-image:url(assets/logos-kennys.png);background-size:100% 2000%}", ".lgk{background-image:url(assets/logos-kennys.png);background-size:100% 2300%}")
+assert "2300%" in base
 
 # ------------------------------------------------------------------ CSS shared by every page
 SHARED_CSS = """
@@ -512,10 +512,12 @@ def sechead(kicker, title, hid, right=""):
     </div>"""
 
 # ================================================================== Distribution brands
-SPRITE_ROWS = 21  # logos-kennys.png: the original 20 houses + Piaget (row 20)
+SPRITE_ROWS = 23  # logos-kennys.png: the original 20 houses + Piaget (row 20), Frederique Constant (21), Pascal (22)
 def lgk_pos(i): return f"{i * 100 / (SPRITE_ROWS - 1):.4f}%"
 DIST = [(n, i) for i, n in enumerate(DISTRIBUTION) if n not in DISTRIBUTION_HIDDEN]
-DIST.insert(4, ("Piaget", 20))
+# Added houses go after Chopard, in this order
+_at = [n for n, _ in DIST].index("Chopard") + 1
+DIST[_at:_at] = [("Piaget", 20), ("Frederique Constant", 21), ("Pascal", 22)]
 def dtile(n, i): return f'      <li class="tile"><span class="lg lgk" style="background-position: 0 {lgk_pos(i)}" aria-hidden="true"></span><span class="nm cap">{n}</span></li>'
 dist_tiles = "\n".join(dtile(n, i) for n, i in DIST)
 frag = "\n".join(f'      <li><span>{i+1:02d}</span>{html.escape(n)}</li>' for i, n in enumerate(FRAGRANCE))
@@ -834,7 +836,7 @@ contact_body = phead("Contact", "Contact", "Get in touch",
       </div>
       <div class="rise">
         <h3>Flagship store hours</h3>
-        <table class="hrs"><tbody><tr><th scope="row">Mon – Sat</th><td>08:00 – 20:00</td></tr><tr><th scope="row">Sunday</th><td>09:30 – 20:00</td></tr></tbody></table>
+        <table class="hrs"><tbody><tr><th scope="row">Mon – Sat</th><td>09:00 – 19:00</td></tr><tr><th scope="row">Sunday</th><td>11:00 – 16:00</td></tr></tbody></table>
       </div>
       <div class="rise">
         <h3>Follow us</h3>
