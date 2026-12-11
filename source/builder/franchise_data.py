@@ -8,7 +8,7 @@ K_GALERIE = dict(label="K-Galerie, Pointe-Noire", addr="K-Galerie, Pointe-Noire,
 IN_K_GALERIE = ["boggi-milano", "lacoste", "adidas", "kiko-milano", "kyra", "tommy-hilfiger", "okaidi", "samsonite"]
 
 FRANCHISES = [
-  dict(slug="boggi-milano", name="Boggi Milano", sprite=("lgk", "68.4211%"), cat="Menswear", new=True,
+  dict(slug="boggi-milano", name="Boggi Milano", sprite=("lgk", None), cat="Menswear", new=True,
        blurb="Italian menswear, from tailored suits to smart casual pieces.",
        locs=[dict(addr="Ex-Haut Commandement, Avenue des Armées, Kinshasa",
                   tel="+243 837 005 026",

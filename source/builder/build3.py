@@ -49,6 +49,15 @@ for a, b in [(".ph{position:absolute;inset:0;opacity:0;transition:opacity 1.2s e
     base = base.replace(a, b)
 base = base.replace(".lgk{background-image:url(assets/logos-kennys.png);background-size:100% 2000%}", ".lgk{background-image:url(assets/logos-kennys.png);background-size:100% 2300%}")
 assert "2300%" in base
+# The logo sprites are cached by browsers for 7 days (netlify.toml): a version taken from the file's
+# content makes every browser fetch the new sprite as soon as it changes.
+import hashlib, os
+def asset_v(name):
+    with open(os.path.join(SITE, "assets", name), "rb") as fh:
+        return hashlib.md5(fh.read()).hexdigest()[:10]
+for _sprite in ("logos-kennys.png", "logos-franchise.png"):
+    assert base.count(f"url(assets/{_sprite})") == 1, _sprite
+    base = base.replace(f"url(assets/{_sprite})", f"url(assets/{_sprite}?v={asset_v(_sprite)})")
 
 # ------------------------------------------------------------------ CSS shared by every page
 SHARED_CSS = """
@@ -550,7 +559,8 @@ page("distribution-brands.html", "Distribution brands | Kenny's International",
 PLUS = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 0v12M0 6h12"></path></svg>'
 def spos(f):
     cls, pos = f["sprite"]
-    if cls == "lgk": pos = lgk_pos(round(float(pos.rstrip("%")) * 19 / 100))
+    if cls == "lgk":  # a house that also has a franchise store: its row in the Kenny's sprite, so it follows the sprite
+        pos = lgk_pos(DISTRIBUTION.index(f["name"].replace("&amp;", "&")))
     return cls, pos
 
 def ftile(f, href=None):
