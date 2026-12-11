@@ -153,6 +153,13 @@ img,video{display:block;max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 
+/* Falling snow, homepage only (the #snow layer exists only there). Christmas 2026: remove the layer and these rules to switch it off. */
+#snow,#snow::before,#snow::after{content:"";position:fixed;inset:-800px 0 0;pointer-events:none;z-index:9000;background:radial-gradient(3px 3px at 100px 50px,#fff,transparent),radial-gradient(4px 4px at 200px 150px,#fff,transparent),radial-gradient(5px 5px at 300px 80px,#fff,transparent),radial-gradient(6px 6px at 400px 130px,#fff,transparent),radial-gradient(3px 3px at 540px 480px,#fff,transparent),radial-gradient(4px 4px at 50px 230px,#fff,transparent),radial-gradient(5px 5px at 120px 680px,#fff,transparent),radial-gradient(6px 6px at 223px 430px,#fff,transparent),radial-gradient(3px 3px at 700px 300px,#fff,transparent),radial-gradient(4px 4px at 760px 550px,#fff,transparent),radial-gradient(5px 5px at 550px 280px,#fff,transparent),radial-gradient(6px 6px at 650px 630px,#fff,transparent);background-size:800px 800px;animation:snowfall 10s linear infinite}
+#snow::before{margin:-390px;opacity:.6;animation-duration:6s;animation-delay:-1.5s}
+#snow::after{margin:-130px;opacity:.8}
+@keyframes snowfall{to{transform:translateY(800px)}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+
 .sl{display:none}.sl.on{display:block}
 [hidden]{display:none !important}
 
@@ -230,6 +237,7 @@ section[id]{scroll-margin-top:var(--hh)}
 <style>.i18n-wait body{opacity:0}</style>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 
 
 <div class="k" style="--gold: #C9A55C">
@@ -397,7 +405,7 @@ section[id]{scroll-margin-top:var(--hh)}
         <p class="cap gold rev" style="margin: 0 0 18px">Distribution brands</p>
         <h2 id="houses-h" class="wide rev" style="margin: 0; font-size: clamp(30px,3.6vw,68px); line-height: 1.08">Kenny's Stores</h2>
       </div>
-      <p class="rise" style="margin: 0; max-width: 420px; justify-self: end; font-size: 15px; line-height: 1.8; color: #6A6A6A">Twenty-one of the world's leading watch, jewellery and fashion houses, presented together under one roof.</p>
+      <p class="rise" style="margin: 0; max-width: 420px; justify-self: end; font-size: 15px; line-height: 1.8; color: #6A6A6A">Twenty of the world's leading watch, jewellery and fashion houses, presented together under one roof.</p>
     </div>
     <ul class="g4" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid #E8E8E8; border-left: 1px solid #E8E8E8">
       <li class="tile"><span class="lg lgk" style="background-position: 0 4.5455%" aria-hidden="true"></span><span class="nm cap">Bvlgari</span></li>
@@ -590,6 +598,6 @@ section[id]{scroll-margin-top:var(--hh)}
     }
   }).catch(function(){});
 })();</script>
-<script src="/assets/i18n.js?v=a0227fa5cf"></script>
+<script src="/assets/i18n.js?v=f2bb2839d2"></script>
 </body>
 </html>

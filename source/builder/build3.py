@@ -1101,7 +1101,10 @@ assert idx.count('<button class="mbtn" type="button" data-act="menu"') == 1
 idx = idx.replace('<button class="mbtn" type="button" data-act="menu"', LANG_SW + '\n        <button class="mbtn" type="button" data-act="menu"', 1)
 idx = idx.replace("</head>", I18N_HEAD + "\n</head>", 1)
 assert "Twenty of the world's leading" in idx
-idx = idx.replace("Twenty of the world's leading", "Twenty-one of the world's leading")
+# The homepage says how many houses Kenny's carries: keep it in step with the brands page
+_NUM = {18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one", 22: "Twenty-two", 23: "Twenty-three", 24: "Twenty-four"}
+assert idx.count("Twenty of the world's leading") == 1
+idx = idx.replace("Twenty of the world's leading", _NUM[len(DIST)] + " of the world's leading")
 
 # hero script scoped to the hero, plus Escape closes the menu
 idx = idx.replace("document.querySelectorAll('.sl')", "document.querySelectorAll('.hero .sl')").replace("document.querySelectorAll('.ph')", "document.querySelectorAll('.hero .ph')")
